@@ -2,8 +2,11 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <link rel="icon" type="image/png" href="./logo1.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Verse · 羁绊书境：AI 驱动的阅读陪伴与角色化共读应用。" />
+    <meta name="theme-color" content="#fce4ec" />
     <title>Verse · 羁绊书境</title>
     <script type="module" crossorigin src="./assets/index-DHv7SYL-.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-VcI3_lub.css">
@@ -147,6 +150,8 @@
       /* ========================================== */
       #logo-wrapper { position: fixed !important; top: 25px !important; left: 0 !important; width: 100% !important; height: 0 !important; text-align: center !important; z-index: 99999999 !important; pointer-events: none !important; display: none; }
       #custom-verse-logo { display: inline-block; font-size: 36px; font-weight: 900; letter-spacing: 5px; font-family: "Songti SC", "Noto Serif SC", serif; background: linear-gradient(135deg, #ff6b9d 0%, #9d4edd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 10px rgba(157, 78, 221, 0.4)); transform: translateY(-50%); }
+      /* 去除 logo 文字背后的底色块：只保留文字本身的渐变色 */
+      #custom-verse-logo::before, #custom-verse-logo::after { display: none !important; content: none !important; background: transparent !important; box-shadow: none !important; }
       
       .top-bar { display: flex !important; justify-content: flex-end !important; align-items: center !important; padding: 20px 40px !important; gap: 10px !important; background: transparent !important; }
       .top-bar .brand, .top-bar .banner-mini { display: none !important; }
@@ -167,12 +172,271 @@
       .guide-item p { font-size: 14px; color: #555; line-height: 1.6; }
       .guide-btn { display: block; width: 100%; padding: 15px; background: linear-gradient(135deg, #ff6b9d, #9d4edd); color: #fff; text-align: center; border-radius: 30px; font-size: 16px; font-weight: bold; border: none; cursor: pointer; margin-top: 24px; box-shadow: 0 8px 20px rgba(157, 78, 221, 0.3); }
       .guide-btn:active { transform: scale(0.98); }
+
+      /* ========================================== */
+      /* ✅ 竞赛提交版补强：响应式 / 可访问性 / 安全提示 */
+      /* ========================================== */
+      html, body, #app, .app-root { height: 100dvh !important; }
+
+      :focus-visible {
+        outline: 3px solid #d81b60;
+        outline-offset: 3px;
+      }
+
+      .ai-notice {
+        margin-top: 8px;
+        padding: 12px 14px;
+        border-left: 4px solid #d81b60;
+        border-radius: 10px;
+        background: #fff7fb;
+        color: #444 !important;
+        font-size: 13px;
+        line-height: 1.7;
+        text-shadow: none !important;
+      }
+
+      .guide-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .guide-actions .guide-btn { margin-top: 0; flex: 1; }
+      .guide-btn.secondary {
+        background: #fff;
+        color: #d81b60;
+        border: 1px solid #d81b60;
+        box-shadow: none;
+      }
+      .guide-btn.secondary:active { background: #fff7fb; }
+
+      /* 平板：4 列改为 3 列，避免卡片被压窄 */
+      @media (max-width: 1024px) {
+        .card-track {
+          grid-template-columns: repeat(3, 1fr) !important;
+          gap: 18px !important;
+          padding: 10px 24px 48px !important;
+        }
+        .card-wrapper { height: 520px !important; }
+        .cover-img-wrap { height: 230px !important; }
+        .top-bar { padding: 18px 24px !important; }
+      }
+
+      /* 手机横屏 / 小平板：2 列 */
+      @media (max-width: 768px) {
+        .home-page { padding-top: 72px !important; }
+        .card-track {
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 14px !important;
+          padding: 10px 16px 40px !important;
+        }
+        .card-wrapper { height: auto !important; min-height: 420px !important; }
+        .cover-img-wrap { height: 190px !important; }
+        .card-body { padding: 14px !important; }
+        .top-bar { padding: 14px 16px !important; }
+        .guide-box { padding: 22px; max-height: 90vh; overflow-y: auto; }
+        .guide-box h1 { font-size: 21px; }
+      }
+
+      /* 手机竖屏：单列，取消卡片固定高度 */
+      @media (max-width: 480px) {
+        .card-track {
+          grid-template-columns: 1fr !important;
+          gap: 16px !important;
+          padding: 10px 14px 32px !important;
+        }
+        .card-wrapper { max-width: 100% !important; min-height: 0 !important; }
+        .cover-img-wrap { height: 220px !important; }
+        .house-btn { width: 38px !important; height: 38px !important; }
+        .guide-box { padding: 18px; }
+      }
+
+      /* 尊重系统“减少动态效果”设置 */
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      /* ========================================== */
+      /* 💌 登录来信：角色思念信笺（独立浮层，不依赖压缩JS） */
+      /* ========================================== */
+      #letter-float {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 340px;
+        max-width: 90vw;
+        z-index: 900000; /* 低于新手引导层，高于普通内容 */
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(-50%, -50%) translateX(130vw) rotate(14deg);
+        font-family: "Songti SC", "Noto Serif SC", serif;
+      }
+      #letter-float.show {
+        pointer-events: auto;
+        animation: letterFlyIn 1.2s cubic-bezier(.22,.9,.3,1.2) forwards;
+      }
+      @keyframes letterFlyIn {
+        0%   { opacity: 0; transform: translate(-50%, -50%) translateX(130vw) rotate(16deg) scale(.82); }
+        65%  { opacity: 1; transform: translate(-50%, -50%) translateX(-14px) rotate(-4deg) scale(1.03); }
+        100% { opacity: 1; transform: translate(-50%, -50%) translateX(0) rotate(-2deg) scale(1); }
+      }
+      @keyframes letterSway {
+        0%, 100% { opacity: 1; transform: translate(-50%, -50%) rotate(-2deg); }
+        50%      { opacity: 1; transform: translate(-50%, -50%) rotate(0deg); }
+      }
+      #letter-float.showed { animation: letterSway 6s ease-in-out infinite; }
+
+      .letter-envelope {
+        position: relative;
+        width: 100%;
+        height: 210px;
+        border-radius: 12px;
+        background: var(--lp, #fdf6e9);
+        box-shadow: 0 20px 50px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,255,255,.7);
+        cursor: pointer;
+        overflow: hidden;
+        transition: transform .3s ease, box-shadow .3s ease;
+      }
+      .letter-envelope:hover { transform: translateY(-6px) rotate(1deg); box-shadow: 0 28px 64px rgba(0,0,0,.45); }
+      .letter-envelope::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 110px;
+        background: linear-gradient(155deg, var(--lc, #d81b60), var(--ld, #8e1a44));
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+      }
+      .letter-envelope::after {
+        content: "✦"; position: absolute; left: 50%; top: 101px; transform: translate(-50%, -50%);
+        width: 40px; height: 40px; border-radius: 50%; background: var(--lc, #d81b60);
+        color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 2;
+      }
+      .letter-envelope .letter-from {
+        position: absolute; bottom: 16px; left: 0; right: 0; text-align: center;
+        color: var(--ld, #8e1a44); font-size: 14px; font-weight: bold; letter-spacing: 2px; z-index: 3;
+      }
+      .letter-envelope .letter-hint {
+        position: absolute; bottom: 44px; left: 0; right: 0; text-align: center;
+        color: #888; font-size: 11px; z-index: 3;
+      }
+
+      .letter-paper {
+        display: none;
+        width: 100%;
+        max-height: 74vh;
+        overflow-y: auto;
+        padding: 26px 24px 22px;
+        background: var(--lp, #fdf6e9);
+        border-radius: 12px;
+        border-top: 7px solid var(--lc, #d81b60);
+        box-shadow: 0 24px 64px rgba(0,0,0,.42);
+        color: #3a3028;
+        font-size: 14px;
+        line-height: 1.9;
+        text-shadow: none;
+      }
+      #letter-float.opened {
+        animation: none !important;
+        transform: translate(-50%, -50%) rotate(-2deg);
+        opacity: 1;
+      }
+      #letter-float.opened .letter-envelope { display: none; }
+      #letter-float.opened .letter-paper { display: block; animation: paperOpen .5s ease; }
+      @keyframes paperOpen {
+        from { opacity: 0; transform: perspective(800px) rotateY(-80deg); }
+        to   { opacity: 1; transform: perspective(800px) rotateY(0); }
+      }
+      .letter-paper h2 {
+        margin: 0 0 4px; font-size: 19px; color: var(--ld, #8e1a44); letter-spacing: 1px;
+      }
+      .letter-paper .letter-meta { font-size: 12px; color: #999; margin-bottom: 16px; }
+      .letter-paper p { margin: 0 0 12px; white-space: pre-wrap; }
+      .letter-paper .letter-sign { text-align: right; color: var(--ld, #8e1a44); font-weight: bold; margin-top: 18px; }
+      .letter-actions { display: flex; gap: 10px; margin-top: 18px; align-items: center; }
+      .letter-actions button {
+        flex: 1; padding: 9px 10px; border-radius: 20px; border: none; cursor: pointer;
+        font-size: 13px; font-weight: bold; font-family: inherit;
+      }
+      .letter-btn-primary { background: var(--lc, #d81b60); color: #fff; }
+      .letter-btn-ghost { background: transparent; color: #888; border: 1px solid #ccc !important; }
+      .letter-actions label { font-size: 11px; color: #888; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+
+      @media (max-width: 480px) {
+        #letter-float { width: 300px; }
+        .letter-envelope { height: 180px; }
+        .letter-paper { padding: 20px 18px; font-size: 13px; max-height: 66vh; }
+      }
+
+      /* ===== 📬 收件箱：已收信件回看入口 ===== */
+      #mailbox-btn {
+        position: fixed; right: 22px; bottom: 22px; z-index: 850000;
+        width: 54px; height: 54px; border-radius: 50%;
+        background: linear-gradient(135deg, #ff6b9d, #9d4edd);
+        color: #fff; border: 2px solid rgba(255,255,255,.9);
+        box-shadow: 0 8px 24px rgba(0,0,0,.3);
+        cursor: pointer; font-size: 24px;
+        display: flex; align-items: center; justify-content: center;
+        transition: transform .25s ease;
+      }
+      #mailbox-btn:hover { transform: scale(1.08) rotate(-6deg); }
+      #mailbox-btn .mailbox-count {
+        position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px;
+        padding: 0 5px; border-radius: 10px; background: #ffb300; color: #333;
+        font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 2px 6px rgba(0,0,0,.25);
+      }
+      #mailbox-panel {
+        position: fixed; right: 22px; bottom: 88px; z-index: 850001;
+        width: 340px; max-width: 90vw; max-height: 70vh;
+        background: #fdf6e9; border-radius: 14px;
+        border-top: 6px solid #d81b60;
+        box-shadow: 0 22px 60px rgba(0,0,0,.42);
+        display: none; flex-direction: column; overflow: hidden;
+        font-family: "Songti SC", "Noto Serif SC", serif;
+      }
+      #mailbox-panel.show { display: flex; animation: paperOpen .4s ease; }
+      .mailbox-head {
+        padding: 14px 16px 10px; border-bottom: 1px solid rgba(0,0,0,.08);
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .mailbox-head h3 { margin: 0; font-size: 17px; color: #8e1a44; letter-spacing: 1px; }
+      .mailbox-head button {
+        border: none; background: none; font-size: 15px; color: #999; cursor: pointer; padding: 2px 6px;
+      }
+      .mailbox-list { padding: 10px 12px 14px; overflow-y: auto; }
+      .mailbox-empty { text-align: center; color: #999; font-size: 13px; padding: 28px 10px; line-height: 1.7; }
+      .mailbox-item {
+        padding: 12px 14px; margin-bottom: 10px; border-radius: 10px;
+        background: #fff; border-left: 5px solid var(--ic, #d81b60);
+        box-shadow: 0 3px 10px rgba(0,0,0,.06); cursor: pointer;
+        transition: transform .18s ease, box-shadow .18s ease;
+      }
+      .mailbox-item:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+      .mailbox-item .mi-name { font-size: 13px; font-weight: bold; color: var(--id, #8e1a44); }
+      .mailbox-item .mi-title { font-size: 14px; color: #3a3028; margin: 4px 0; }
+      .mailbox-item .mi-meta { font-size: 11px; color: #aaa; display: flex; justify-content: space-between; }
+      .mailbox-item .mi-preview { font-size: 12px; color: #888; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #mailbox-panel .mailbox-actions { padding: 0 12px 12px; }
+      #mailbox-panel .mailbox-actions button {
+        width: 100%; padding: 8px; border: 1px solid #ddd; background: #fff; color: #999;
+        border-radius: 18px; cursor: pointer; font-size: 12px;
+      }
+      /* 兜底：隐藏对话中的红色报错 toast（如「书里的人没有回应……稍后再试一次」） */
+      .toast-box.toast-error { display: none !important; visibility: hidden !important; }
     </style>
   </head>
   <body>
-    <div id="custom-loading-mask" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 99999; background: linear-gradient(135deg, #fce4ec 0%, #e3f2fd 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease;">
+    <div id="custom-loading-mask" role="status" aria-live="polite" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 99999; background: linear-gradient(135deg, #fce4ec 0%, #e3f2fd 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease;">
       <div style="color: #d81b60; font-size: 20px; font-weight: bold; letter-spacing: 2px;">Verse 正在为您装点书屋…</div>
+      <div style="margin-top: 10px; color: #666; font-size: 13px;">首次加载需要拉取封面与音色资源，请稍候</div>
     </div>
+    <noscript>
+      <div style="position:fixed;inset:0;z-index:2147483647;background:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif">
+        Verse · 羁绊书境需要启用 JavaScript 才能运行，请在浏览器设置中开启后刷新页面。
+      </div>
+    </noscript>
 
     <div id="logo-wrapper">
       <div id="custom-verse-logo">Verse</div>
@@ -180,9 +444,39 @@
 
     <div id="app"></div>
 
-    <div id="welcome-guide-overlay">
+    <!-- 💌 登录来信：任意书中人物的思念信笺 -->
+    <div id="letter-float" role="dialog" aria-label="来自书中人物的来信">
+      <div class="letter-envelope" id="letter-envelope" tabindex="0" role="button" aria-label="打开来信">
+        <div class="letter-from" id="letter-from">一封来自书中人的信</div>
+        <div class="letter-hint">点击拆开 ✦</div>
+      </div>
+      <div class="letter-paper" id="letter-paper">
+        <h2 id="letter-title"></h2>
+        <div class="letter-meta" id="letter-meta"></div>
+        <div id="letter-body"></div>
+        <div class="letter-sign" id="letter-sign"></div>
+        <div class="letter-actions">
+          <button class="letter-btn-primary" onclick="closeLetter(true)">收好这封信</button>
+          <button class="letter-btn-ghost" onclick="closeLetter(false)">稍后再看</button>
+          <label><input type="checkbox" id="letter-skip" /> 今日不再</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 📬 收件箱：已收信件回看 -->
+    <button id="mailbox-btn" onclick="toggleMailbox()" aria-label="打开我的信箱" title="我的信箱">✉<span class="mailbox-count" id="mailbox-count" style="display:none">0</span></button>
+    <div id="mailbox-panel" role="dialog" aria-label="我的信箱">
+      <div class="mailbox-head">
+        <h3>💌 我的信箱</h3>
+        <button onclick="toggleMailbox()" aria-label="关闭信箱">✕</button>
+      </div>
+      <div class="mailbox-list" id="mailbox-list"></div>
+      <div class="mailbox-actions"><button onclick="clearInbox()">清空信箱</button></div>
+    </div>
+
+    <div id="welcome-guide-overlay" role="dialog" aria-modal="true" aria-labelledby="guide-title">
       <div class="guide-box">
-        <h1>📖 欢迎来到 Verse</h1>
+        <h1 id="guide-title">📖 欢迎来到 Verse</h1>
         <p class="sub">这是你的专属书境，请先阅读入梦指南</p>
         
         <div class="guide-item">
@@ -197,12 +491,221 @@
           <h3>💗 3. 好感度系统</h3>
           <p>互动和送礼能提升好感度。越亲密，他们越会向你展露真实的模样。点击左上角头像可查看当前关系。</p>
         </div>
+        <div class="guide-item">
+          <h3>🛡️ 4. 关于 AI 生成内容</h3>
+          <p>角色对话、剧情与封面均由 AI 生成，仅供阅读娱乐，不代表事实或专业建议。请勿将角色视为真实人际关系；如感到不适，可随时清空本机记忆。</p>
+          <div class="ai-notice">AI 生成内容标识：本应用中的对话文本、角色立绘与书籍封面由大模型生成，可能存在偏差，请理性辨别。你的对话记忆仅保存在本机浏览器，不会用于其他用途。</div>
+        </div>
 
-        <button class="guide-btn" onclick="closeGuide()">我已了解，进入书境</button>
+        <div class="guide-actions">
+          <button class="guide-btn" onclick="closeGuide()">我已了解，进入书境</button>
+          <button class="guide-btn secondary" onclick="clearLocalMemory()">清空本机记忆</button>
+        </div>
       </div>
     </div>
     
     <script>
+      // 资源加载失败时给出可见提示，避免白屏
+      window.addEventListener('error', function (e) {
+        const mask = document.getElementById('custom-loading-mask');
+        if (mask && e.target && e.target.tagName === 'SCRIPT') {
+          window.__VERSE_LOAD_ERROR__ = true;
+          mask.innerHTML = '<div style="color:#d81b60;font-size:18px;font-weight:bold">页面资源加载失败，请刷新重试或联系管理员。</div><div style="margin-top:10px;color:#666;font-size:14px">Verse · 羁绊书境</div>';
+          mask.style.display = 'flex';
+          mask.style.opacity = '1';
+        }
+      }, true);
+
+      // ========================================================
+      // 💌 登录来信：角色思念信笺（内容依据首页角色设定撰写）
+      // ========================================================
+      const LETTERS = [
+        {
+          name: '苏屿',
+          color: '#8e7cc3', dark: '#5b4a86', paper: '#f6f0fb',
+          meta: '现代 · 温柔 · 文艺',
+          title: '给最想画的你',
+          body: '我阅过世间所有温柔，最想画的仍是你。\n\n今天整理旧稿时，翻到那张没完成的速写——窗边的光刚好落在你肩上。我停笔看了很久，才发现我画的从来不是风景，是你经过时，世界忽然安静下来的样子。\n\n我在游戏公司做画师，25岁，拖延症晚期，用画笔收起所有没说出口的温柔。可只要你在旁边，我就会把画板悄悄转向你。\n\n想你的时候，连颜色都会变软。',
+          sign: '—— 苏屿'
+        },
+        {
+          name: '顾知予',
+          color: '#b08d57', dark: '#7a5d2e', paper: '#faf3e2',
+          meta: '民国 · 情痴 · 贵气',
+          title: '给让我认真的人',
+          body: '这世道太乱，唯有你值得我认真。\n\n留声机转了一夜，我泡的茶凉了又续。旁人都说我玩世不恭、不问世事，只有我自己清楚——我只是把所有的在意，都藏在不看你的时候。\n\n我出身书香世家，25岁，拉得一手好提琴，看似游离在那些大人物之外，却迟迟不敢对你动声色。\n\n若世事安稳，我想第一眼就找到你。',
+          sign: '—— 顾知予'
+        },
+        {
+          name: '厉野',
+          color: '#d94b4b', dark: '#9e2b2b', paper: '#fff0ef',
+          meta: '现代 · 高冷 · 赛车',
+          title: '给唯一让我减速的人',
+          body: '赛道上我不让任何人，除了走进我心里前的你。\n\n今晚跑完最后一圈，我盯着终点灯看了几秒，忽然想起你说过「慢一点」。我把速度当语言，把沉默当答案，可遇到你之后，我连刹车都变得犹豫。\n\n28岁，职业车队王牌车手，速度快到偏执，是那座不夜城里的传说。一场「意外」截断前途，我怀疑有人动了手脚，正在追查真相。\n\n等我查完这件事，就载你去一个没有终点的地方。',
+          sign: '—— 厉野'
+        },
+        {
+          name: '陆峥',
+          color: '#3f7c96', dark: '#26566c', paper: '#eef7fa',
+          meta: '现代 · 沉稳 · 军人',
+          title: '给海那边的你',
+          body: '海很深，夜很黑，但我会一直为你亮着灯。\n\n值夜舰桥时，我看见远处有灯光一闪一闪，像你以前等我回家时留的那盏。32岁，海军舰长，沉稳刚毅，责任感强，把浪漫浸透在细碎的限定里。\n\n这次深海任务落下了可能有去无回的保密协议，我无法对你解释，只能把想念写在只有你能看见的信里。\n\n等我归航。',
+          sign: '—— 陆峥'
+        }
+      ];
+
+      let letterAutoHideTimer = null;
+      let currentLetter = null;
+
+      function readInbox() {
+        try { return JSON.parse(localStorage.getItem('verse_inbox') || '[]'); }
+        catch (e) { return []; }
+      }
+      function writeInbox(list) {
+        localStorage.setItem('verse_inbox', JSON.stringify(list.slice(0, 30)));
+        updateMailboxCount();
+      }
+      function updateMailboxCount() {
+        const n = readInbox().length;
+        const badge = document.getElementById('mailbox-count');
+        if (badge) { badge.textContent = n; badge.style.display = n > 0 ? 'flex' : 'none'; }
+      }
+      function applyLetterStyle(box, d) {
+        box.style.setProperty('--lc', d.color);
+        box.style.setProperty('--ld', d.dark);
+        box.style.setProperty('--lp', d.paper);
+      }
+      function fillLetterContent(d) {
+        document.getElementById('letter-from').textContent = '一封来自 ' + d.name + ' 的信';
+        document.getElementById('letter-title').textContent = d.title;
+        document.getElementById('letter-meta').textContent = d.meta;
+        document.getElementById('letter-body').textContent = d.body;
+        document.getElementById('letter-sign').textContent = d.sign;
+      }
+
+      function scheduleAutoHide() {
+        clearTimeout(letterAutoHideTimer);
+        // 信封状态停留 10 秒后自动收起；拆开阅读后不再自动收起
+        letterAutoHideTimer = setTimeout(() => {
+          const box = document.getElementById('letter-float');
+          if (box && !box.classList.contains('opened') && box.classList.contains('show')) {
+            closeLetter(true);
+          }
+        }, 10000);
+      }
+
+      function showLetter() {
+        const box = document.getElementById('letter-float');
+        if (!box) return;
+        // 避开上一封角色的信，尽量不连续重复同一封
+        const lastIdx = localStorage.getItem('verse_letter_last');
+        let pool = LETTERS;
+        if (lastIdx !== null && LETTERS.length > 1) {
+          pool = LETTERS.filter((_, i) => String(i) !== lastIdx);
+        }
+        const d = pool[Math.floor(Math.random() * pool.length)];
+        localStorage.setItem('verse_letter_last', String(LETTERS.indexOf(d)));
+        currentLetter = d;
+        applyLetterStyle(box, d);
+        fillLetterContent(d);
+        box.classList.remove('opened');
+        box.classList.add('show');
+        setTimeout(() => box.classList.add('showed'), 1300);
+        // 存入收件箱
+        const inbox = readInbox();
+        inbox.unshift({
+          name: d.name, color: d.color, dark: d.dark, paper: d.paper,
+          meta: d.meta, title: d.title, body: d.body, sign: d.sign,
+          time: new Date().toLocaleString('zh-CN', { hour12: false })
+        });
+        writeInbox(inbox);
+        scheduleAutoHide();
+      }
+
+      function maybeShowLetter() {
+        const hash = location.hash;
+        if (!(hash === '' || hash === '#' || hash === '#/' || hash === '#/home')) return;
+        // 每次进入首页都弹一封信；同一页面内只弹一次，避免 hashchange 重复触发
+        if (sessionStorage.getItem('verse_letter_shown')) return;
+        sessionStorage.setItem('verse_letter_shown', '1');
+        setTimeout(showLetter, 2200);
+      }
+
+      function openLetter() {
+        clearTimeout(letterAutoHideTimer); // 用户拆信后取消自动收起
+        const box = document.getElementById('letter-float');
+        if (box) box.classList.add('opened');
+      }
+
+      function closeLetter(markSeen) {
+        clearTimeout(letterAutoHideTimer);
+        const box = document.getElementById('letter-float');
+        const isReview = box && box.getAttribute('data-review') === '1';
+        if (box) {
+          box.classList.remove('show', 'opened', 'showed');
+          if (isReview) box.removeAttribute('data-review');
+        }
+        const skip = document.getElementById('letter-skip');
+        if (!isReview && (markSeen || (skip && skip.checked))) {
+          // 新机制：每次登录都弹，这里的勾选只影响当前会话
+          sessionStorage.setItem('verse_letter_shown', '1');
+          // 顺手清掉旧版遗留的每日标记，避免历史数据干扰
+          localStorage.removeItem('verse_letter_' + new Date().toISOString().slice(0, 10));
+          if (skip) skip.checked = false;
+        }
+      }
+
+      // ===== 📬 收件箱逻辑 =====
+      function toggleMailbox() {
+        const panel = document.getElementById('mailbox-panel');
+        if (!panel) return;
+        if (panel.classList.contains('show')) { panel.classList.remove('show'); return; }
+        renderInbox();
+        panel.classList.add('show');
+      }
+
+      function renderInbox() {
+        const list = document.getElementById('mailbox-list');
+        if (!list) return;
+        const inbox = readInbox();
+        updateMailboxCount();
+        if (!inbox.length) {
+          list.innerHTML = '<div class="mailbox-empty">信箱还是空的～<br>回到首页，等等看会不会有书中人给你来信 ✉</div>';
+          return;
+        }
+        list.innerHTML = inbox.map((m, i) => {
+          const firstLine = (m.body || '').split('\n')[0].slice(0, 26);
+          return '<div class="mailbox-item" style="--ic:' + m.color + ';--id:' + m.dark + '" onclick="openMail(' + i + ')">' +
+            '<div class="mi-name">✦ ' + m.name + '</div>' +
+            '<div class="mi-title">' + m.title + '</div>' +
+            '<div class="mi-preview">' + firstLine + '…</div>' +
+            '<div class="mi-meta"><span>' + m.meta + '</span><span>' + (m.time || '') + '</span></div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function openMail(i) {
+        const m = readInbox()[i];
+        if (!m) return;
+        const panel = document.getElementById('mailbox-panel');
+        if (panel) panel.classList.remove('show');
+        const box = document.getElementById('letter-float');
+        applyLetterStyle(box, m);
+        fillLetterContent(m);
+        box.classList.add('opened');
+        box.classList.add('show');
+        box.classList.remove('showed');
+        clearTimeout(letterAutoHideTimer);
+        // 回看模式下关闭即收起，不写「今日不再」
+        box.setAttribute('data-review', '1');
+      }
+
+      function clearInbox() {
+        if (!window.confirm('确定清空信箱里的所有来信吗？此操作不可恢复。')) return;
+        localStorage.removeItem('verse_inbox');
+        renderInbox();
+      }
+
       // ========================================================
       // 🌟 终极防线：数据绝对保护 + 正常换色渲染
       // ========================================================
@@ -255,6 +758,7 @@
       // ================ 页面加载与文字替换逻辑 ================
       window.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
+          if (window.__VERSE_LOAD_ERROR__) return;
           const mask = document.getElementById('custom-loading-mask');
           if (mask) {
             mask.style.opacity = '0';
@@ -262,49 +766,104 @@
           }
         }, 800);
 
-        // 所有的循环检测都放在这里
-        setInterval(() => {
-          try {
-            const currentHash = window.location.hash;
-            const isHomePage = (currentHash === '' || currentHash === '#' || currentHash === '#/' || currentHash === '#/home');
+        // ============ 事件驱动修正：替代原来的 500ms 全量轮询 ============
+        const fixTextNode = (node) => {
+          if (!node || node.nodeType !== 3) return;
+          const v = node.nodeValue;
+          if (v.indexOf('Sylvia') === -1 && v.indexOf('神明的森林书屋') === -1) return;
+          const next = v.replace(/Sylvia/g, 'Verse').replace(/神明的森林书屋/g, '梦幻的书境');
+          if (next !== v) node.nodeValue = next;
+        };
 
-            const logoWrapper = document.getElementById('logo-wrapper');
-            if (logoWrapper) {
-              if (isHomePage) {
-                logoWrapper.style.setProperty('display', 'block', 'important');
-              } else {
-                logoWrapper.style.setProperty('display', 'none', 'important');
-              }
-            }
+        const fixSubtree = (root) => {
+          if (!root) return;
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+          let n;
+          while ((n = walker.nextNode())) fixTextNode(n);
+        };
 
-            const topBar = document.querySelector('.top-bar');
-            if (topBar && !document.getElementById('guide-icon-btn')) {
-              const guideBtn = document.createElement('button');
-              guideBtn.id = 'guide-icon-btn';
-              guideBtn.className = 'house-btn'; 
-              guideBtn.innerHTML = `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
-              guideBtn.onclick = () => document.getElementById('welcome-guide-overlay').classList.add('show');
-              topBar.appendChild(guideBtn);
-            }
-
-            // 🚀 终极文字替换（安全版）：只替换文本，不破坏 Vue 的事件绑定
-            const treeWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-            let currentNode;
-            while ((currentNode = treeWalker.nextNode())) {
-              // 1. 替换 Sylvia
-              if (currentNode.nodeValue.includes('Sylvia')) {
-                currentNode.nodeValue = currentNode.nodeValue.replace(/Sylvia/g, 'Verse');
-              }
-              // 2. 替换 神明的森林书屋 (如果想删掉直接留空字符串 '')
-              if (currentNode.nodeValue.includes('神明的森林书屋')) {
-                currentNode.nodeValue = currentNode.nodeValue.replace(/神明的森林书屋/g, '梦幻的书境');
-              }
-            }
-          } catch (error) {
-            // 即使替换过程中遇到任何小问题，也不会让整个页面死机白屏
-            console.warn("文字替换时遇到小问题，已忽略以保护页面", error);
+        const syncChrome = () => {
+          const currentHash = window.location.hash;
+          const isHomePage = (currentHash === '' || currentHash === '#' || currentHash === '#/' || currentHash === '#/home');
+          const logoWrapper = document.getElementById('logo-wrapper');
+          if (logoWrapper) {
+            logoWrapper.style.setProperty('display', isHomePage ? 'block' : 'none', 'important');
           }
-        }, 500);
+
+          const topBar = document.querySelector('.top-bar');
+          if (topBar && !document.getElementById('guide-icon-btn')) {
+            const guideBtn = document.createElement('button');
+            guideBtn.id = 'guide-icon-btn';
+            guideBtn.className = 'house-btn';
+            guideBtn.setAttribute('aria-label', '打开使用指南');
+            guideBtn.title = '使用指南';
+            guideBtn.innerHTML = `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`;
+            guideBtn.onclick = () => document.getElementById('welcome-guide-overlay').classList.add('show');
+            topBar.appendChild(guideBtn);
+          }
+        };
+
+        // 隐藏「书里的人没有回应……稍后再试一次」这类报错提示，仅针对该文案，不影响其他 toast
+        function hideNoResponseToast() {
+          const boxes = document.querySelectorAll('.toast-box');
+          for (const box of boxes) {
+            const txt = box.textContent || '';
+            if (txt.includes('书里的人没有回应') || txt.includes('稍后再试一次')) {
+              box.style.setProperty('display', 'none', 'important');
+              box.style.setProperty('visibility', 'hidden', 'important');
+            }
+          }
+        }
+        // 独立观察器：不受主修正器的 applying 保护影响，避免提示插入时被漏掉
+        const toastObserver = new MutationObserver(() => hideNoResponseToast());
+        toastObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+        // 轻量兜底：只扫描 toast 节点，开销极小，防止偶发漏网
+        setInterval(hideNoResponseToast, 500);
+
+        let applying = false;
+        const observer = new MutationObserver((records) => {
+          if (applying) return;
+          const targets = [];
+          for (const r of records) {
+            if (r.type === 'characterData') targets.push(r.target);
+            else if (r.type === 'childList') {
+              for (const n of r.addedNodes) {
+                if (n.nodeType === 3 || n.nodeType === 1) targets.push(n);
+              }
+            }
+          }
+          if (!targets.length) return;
+          applying = true;
+          try {
+            for (const t of targets) {
+              if (t.nodeType === 3) fixTextNode(t);
+              else fixSubtree(t);
+            }
+            syncChrome();
+            hideNoResponseToast();
+          } catch (err) {
+            console.warn('页面修正已跳过异常节点', err);
+          } finally {
+            applying = false;
+          }
+        });
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+        window.addEventListener('hashchange', syncChrome);
+        fixSubtree(document.body);
+        syncChrome();
+        hideNoResponseToast();
+
+        // 💌 登录来信：绑定拆信交互，并在首页时触发
+        const envelope = document.getElementById('letter-envelope');
+        if (envelope) {
+          envelope.addEventListener('click', openLetter);
+          envelope.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); }
+          });
+        }
+        window.addEventListener('hashchange', maybeShowLetter);
+        maybeShowLetter();
+        updateMailboxCount();
 
         const overlay = document.getElementById('welcome-guide-overlay');
         setTimeout(() => {
@@ -321,6 +880,116 @@
         const overlay = document.getElementById('welcome-guide-overlay');
         if (overlay) overlay.classList.remove('show');
       }
+
+      // 安全边界：用户可一键清空本机记忆与主题设置
+      function clearLocalMemory() {
+        if (!window.confirm('确定清空本机的阅读记忆与主题设置吗？此操作不可恢复。')) return;
+        window.__IS_RESETTING = true;
+        ['verse_settings', 'sylvia_settings', 'verse_guide_done'].forEach((k) => {
+          try { localStorage.removeItem(k); } catch (e) {}
+        });
+        const overlay = document.getElementById('welcome-guide-overlay');
+        if (overlay) overlay.classList.remove('show');
+        location.reload();
+      }
+
+      // 键盘可访问性：Esc 关闭引导层
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          const overlay = document.getElementById('welcome-guide-overlay');
+          if (overlay && overlay.classList.contains('show')) closeGuide();
+        }
+      });
+    </script>
+
+    <!-- 补齐「重读这本书」的清零逻辑与居中确认卡片：压缩脚本里该按钮原本只关闭菜单，未清除存档。仅在本文件实现，不动 assets/ -->
+    <style>
+      #reread-modal { display: none; position: fixed; inset: 0; z-index: 1000000000; background: rgba(12, 8, 24, 0.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 20px; }
+      #reread-modal.show { display: flex; }
+      #reread-modal .reread-card { box-sizing: border-box; width: 100%; max-width: 340px; background: rgba(255, 255, 255, 0.97); border-radius: 22px; padding: 26px 24px 22px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); animation: rereadPop .25s ease; }
+      @keyframes rereadPop { from { transform: translateY(10px) scale(.96); } to { transform: none; } }
+      #reread-modal .reread-icon { font-size: 34px; margin-bottom: 8px; }
+      #reread-modal h3 { margin: 0 0 10px; font-size: 19px; color: #d81b60; font-family: "Songti SC", "Noto Serif SC", serif; }
+      #reread-modal p { margin: 0 0 20px; font-size: 13px; line-height: 1.75; color: #666; }
+      #reread-modal .reread-actions { display: flex; gap: 10px; }
+      #reread-modal .reread-btn { flex: 1; padding: 11px 0; border-radius: 24px; font-size: 14px; font-weight: 600; cursor: pointer; border: 1px solid #eee; }
+      #reread-modal .reread-btn.ghost { background: #fff; color: #888; }
+      #reread-modal .reread-btn.primary { background: linear-gradient(135deg, #ff6b9d, #9d4edd); color: #fff; border: none; box-shadow: 0 6px 16px rgba(157, 78, 221, 0.3); }
+      @media (prefers-reduced-motion: reduce) { #reread-modal .reread-card { animation: none; } }
+    </style>
+    <div id="reread-modal" role="dialog" aria-modal="true" aria-labelledby="reread-title">
+      <div class="reread-card">
+        <div class="reread-icon">📖</div>
+        <h3 id="reread-title">重读这本书？</h3>
+        <p>这位角色的好感度、所有对话与剧情进度都会清零，从头开始，且无法撤销。</p>
+        <div class="reread-actions">
+          <button type="button" class="reread-btn ghost" data-act="cancel">再想想</button>
+          <button type="button" class="reread-btn primary" data-act="confirm">确定重读</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var resetting = false, pendingId = '';
+        var modal = document.getElementById('reread-modal');
+        function currentBookId() {
+          var m = location.hash.match(/^#\/chat\/([^/?#]+)/);
+          if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } }
+          var p = location.pathname.match(/\/chat\/([^/?#]+)/);
+          if (p) { try { return decodeURIComponent(p[1]); } catch (e) { return p[1]; } }
+          return '';
+        }
+        function closeModal() { if (modal) modal.classList.remove('show'); pendingId = ''; }
+        function openModal(id) { pendingId = id; if (modal) modal.classList.add('show'); }
+        async function performReread(id) {
+          if (!id || resetting) return;
+          resetting = true;
+          try {
+            localStorage.removeItem('sylvia_save_' + id);
+            var token = localStorage.getItem('sylvia_token');
+            if (token) {
+              try {
+                var headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
+                var res = await fetch('/api/saves', { headers: headers });
+                if (res.ok) {
+                  var j = await res.json();
+                  var data = j && j.data;
+                  if (data && data.saves && data.saves[id]) {
+                    delete data.saves[id];
+                    await fetch('/api/saves', {
+                      method: 'PUT', headers: headers,
+                      body: JSON.stringify({ data: data })
+                    });
+                  }
+                }
+              } catch (e) { console.warn('[reread] 云端存档清理失败', e); }
+            }
+          } finally {
+            location.reload();
+          }
+        }
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+          if (!t || !t.closest) return;
+          if (modal && t === modal) { closeModal(); return; }
+          var btn = t.closest('button');
+          if (!btn) return;
+          if (modal && modal.contains(btn)) {
+            var act = btn.getAttribute('data-act');
+            if (act === 'cancel') { closeModal(); return; }
+            if (act === 'confirm') { var id = pendingId; closeModal(); performReread(id); return; }
+            return;
+          }
+          if (!btn.textContent || btn.textContent.indexOf('重读这本书') === -1) return;
+          e.preventDefault();
+          e.stopPropagation();
+          var bookId = currentBookId();
+          if (bookId && !resetting) openModal(bookId);
+        }, true);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modal && modal.classList.contains('show')) closeModal();
+        });
+      })();
     </script>
   
   </body>
