@@ -380,6 +380,7 @@
         display: flex; align-items: center; justify-content: center;
         transition: transform .25s ease;
       }
+      body:has(.login-form) #mailbox-btn { display: none !important; }
       #mailbox-btn:hover { transform: scale(1.08) rotate(-6deg); }
       #mailbox-btn .mailbox-count {
         position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px;
